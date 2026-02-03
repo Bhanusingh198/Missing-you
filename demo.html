@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Journey 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            height: 100vh; overflow: hidden;
+            position: relative; text-align: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background: #1a1a2e;
+        }
+        
+        /* Page backgrounds - ZOOMED OUT MORE */
+        #page1 { 
+            background: linear-gradient(45deg, #ff6b9d, #ff8e8e);
+            background-image: url('Picture1.jpg'), url('picture1.jpg'), url('Picture1.jpeg'), url('picture1.jpeg'), url('Picture1.png'), url('picture1.png');
+            background-size: 75% auto; /* ZOOMED OUT MORE - was 90% */
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        #page2 { 
+            background: linear-gradient(45deg, #74b9ff, #0984e3);
+            background-image: url('Picture2.jpg'), url('picture2.jpg'), url('Picture2.jpeg'), url('picture2.jpeg'), url('Picture2.png'), url('picture2.png');
+            background-size: 75% auto; /* ZOOMED OUT MORE */
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        #page3 { 
+            background: linear-gradient(45deg, #fd79a8, #ff9ff3);
+            background-image: url('Picture3.jpg'), url('picture3.jpg'), url('Picture3.jpeg'), url('picture3.jpeg'), url('Picture3.png'), url('picture3.png');
+            background-size: 75% auto; /* ZOOMED OUT MORE */
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        
+        /* Dark overlay for better text visibility */
+        body::before {
+            content: ''; 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.7); 
+            z-index: 1;
+        }
+        
+        .content { 
+            position: relative; 
+            z-index: 3; 
+            color: #FFB6C1 !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.9);
+            padding: 20px;
+        }
+        
+        .page { 
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: none; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            opacity: 0; 
+            transition: all 0.8s ease; 
+        }
+        .page.active { 
+            display: flex; 
+            opacity: 1; 
+        }
+        
+        .heart { 
+            font-size: 100px; 
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s ease-in-out infinite both;
+            filter: drop-shadow(0 0 10px #FFB6C1);
+        }
+        
+        h1 { 
+            font-family: 'Dancing Script', cursive !important;
+            font-size: 48px !important; 
+            color: #FF69B4 !important;
+            text-shadow: 3px 3px 6px rgba(0,0,0,1), 0 0 20px #FF1493 !important;
+            margin: 20px 0;
+            animation: bounceText 2s infinite;
+            line-height: 1.2;
+            max-width: 90%;
+        }
+        
+        .subtext { 
+            font-family: 'Poppins', sans-serif !important;
+            font-size: 28px !important; 
+            color: #FFB6C1 !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.9) !important;
+            margin: 15px 0; 
+            font-weight: 600;
+        }
+        
+        .promise { 
+            font-family: 'Dancing Script', cursive !important;
+            font-size: 32px !important;
+            color: #FF69B4 !important;
+            text-shadow: 3px 3px 6px rgba(0,0,0,1), 0 0 20px #FF1493 !important;
+            margin: 25px 0; 
+            font-weight: 700;
+            animation: fadeGlow 3s infinite;
+        }
+        
+        .emoji { 
+            font-size: 50px; 
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite; 
+        }
+        
+        /* Hearts button - ONLY hearts */
+        .next-btn {
+            position: fixed; 
+            bottom: 50px; 
+            left: 50%; 
+            transform: translateX(-50%);
+            background: rgba(255,105,180,0.9);
+            color: white;
+            border: none; 
+            width: 90px; 
+            height: 90px; 
+            font-size: 45px; 
+            border-radius: 50%;
+            cursor: pointer; 
+            box-shadow: 0 15px 35px rgba(255,105,180,0.6);
+            animation: btnPulse 2s infinite; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 5;
+            backdrop-filter: blur(10px);
+        }
+        .next-btn:hover { 
+            transform: translateX(-50%) scale(1.2); 
+            box-shadow: 0 20px 45px rgba(255,105,180,0.8); 
+            background: rgba(255,20,147,0.95);
+        }
+        
+        /* Page 3 has no button */
+        #page3 .next-btn { display: none; }
+        
+        .hearts-fall { 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100%; 
+            height: 100%; 
+            pointer-events: none; 
+            z-index: 2; 
+        }
+        .falling-heart {
+            position: absolute; 
+            font-size: 20px;
+            color: #FF69B4;
+            animation: fall linear infinite; 
+            filter: drop-shadow(0 0 5px #FF69B4);
+            text-shadow: 0 0 5px #FF69B4;
+        }
+        
+        /* Page specific colors */
+        #page1 .heart { color: #FF69B4; }
+        #page2 .heart { color: #74b9ff; }
+        #page3 .heart { color: #FF1493; }
+        
+        /* Animations */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30%, 50%, 70%, 90% { transform: scale(1.1); }
+            20%, 40%, 60%, 80% { transform: scale(1.05); }
+        }
+        @keyframes bounceText {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-8px); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes btnPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.05); }
+        }
+        @keyframes fadeGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Falling Hearts -->
+    <div class="hearts-fall" id="heartsFall"></div>
+    
+    <!-- Page 1: I'm Sorry -->
+    <div id="page1" class="page active">
+        <div class="content">
+            <div class="heart">💖</div>
+            <h1>I'm Sorry Loveeeee</h1>
+            <div class="emoji">😢😭</div>
+        </div>
+        <button class="next-btn" onclick="goToPage(2)">💖</button>
+    </div>
+    
+    <!-- Page 2: I Miss You -->
+    <div id="page2" class="page">
+        <div class="content">
+            <div class="heart">💙</div>
+            <h1>I Miss You Khushiiiii</h1>
+            <div class="subtext">Please take care of yourself</div>
+            <div class="emoji">😞😔</div>
+        </div>
+        <button class="next-btn" onclick="goToPage(3)">💙</button>
+    </div>
+    
+    <!-- Page 3: I Love You -->
+    <div id="page3" class="page">
+        <div class="content">
+            <div class="heart">💖</div>
+            <h1>I Love You Kairaaaa</h1>
+            <div class="promise">I'll always be there for you</div>
+            <div class="emoji">💕❤️💖</div>
+        </div>
+    </div>
+
+    <script>
+        function goToPage(pageNum) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page' + pageNum).classList.add('active');
+            restartHearts();
+        }
+        
+        function createFallingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'falling-heart';
+            heart.innerHTML = ['💖','💕','💗','💓','❤️'][Math.floor(Math.random()*5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.fontSize = (14 + Math.random() * 12) + 'px';
+            
+            document.getElementById('heartsFall').appendChild(heart);
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, 6000);
+        }
+        
+        function restartHearts() {
+            const heartsFall = document.getElementById('heartsFall');
+            heartsFall.innerHTML = '';
+            for(let i = 0; i < 30; i++) {
+                setTimeout(createFallingHeart, i * 80);
+            }
+        }
+        
+        setInterval(createFallingHeart, 200);
+        restartHearts();
+    </script>
+</body>
+</html>
